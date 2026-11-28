@@ -22,6 +22,12 @@
 
 🌐 [Website](https://nj-burrito.github.io/NJ-Whip/) · 🕹️ [Try it in the browser](https://nj-burrito.github.io/NJ-Whip/#room) · ⬇️ [Get it](#get) · ✨ [New in 0.6](#new) · 🎯 [What it does for your work](#work) · 🧵 [The whips](#whips) · 🪟 [The window](#window) · 🪶 [Light on your PC](#light) · 🔒 [Privacy](#privacy)
 
+**Install (PowerShell, one line):**
+
+```powershell
+irm https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe -OutFile NJ-Whip.exe; Start-Process .\NJ-Whip.exe
+```
+
 ---
 
 ## ⚡ In 10 seconds
