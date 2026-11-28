@@ -23,6 +23,12 @@
 
 🌐 [الموقع](https://nj-burrito.github.io/NJ-Whip/ar/) · 🕹️ [جربه في المتصفح](https://nj-burrito.github.io/NJ-Whip/ar/#room) · ⬇️ [احصل عليه](#get) · ✨ [جديد في 0.6](#new) · 🎯 [ماذا يفعل لعملك](#work) · 🧵 [الأسواط](#whips) · 🪟 [النافذة](#window) · 🪶 [خفيف على حاسوبك](#light) · 🔒 [الخصوصية](#privacy)
 
+**التثبيت (سطر واحد في PowerShell):**
+
+```powershell
+irm https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe -OutFile NJ-Whip.exe; Start-Process .\NJ-Whip.exe
+```
+
 ---
 
 ## ⚡ في عشر ثوان

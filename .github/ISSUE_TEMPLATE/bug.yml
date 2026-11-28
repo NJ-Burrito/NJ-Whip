@@ -1,0 +1,68 @@
+name: "Bug"
+description: "Something in NJ-Whip does not work as described"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste API keys, tokens or private prompts.
+  - type: input
+    id: version
+    attributes:
+      label: "Version"
+      description: "The release you downloaded"
+      placeholder: "v0.6.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: "OS"
+      options:
+        - "Windows 11"
+        - "Windows 10"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Area"
+      options:
+        - "Whip / animation"
+        - "Sound"
+        - "Typing into the window"
+        - "Instruction packs"
+        - "Install / update"
+        - "Website"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps"
+      description: "The smallest set of steps that shows it."
+      placeholder: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What you expected"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "What happened"
+      description: "Paste the error text, and attach a screenshot if it helps."
+    validations:
+      required: true
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: "Private data"
+      options:
+        - label: "I removed API keys, tokens or private prompts."
+          required: true
