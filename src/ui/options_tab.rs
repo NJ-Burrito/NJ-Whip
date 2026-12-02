@@ -79,6 +79,8 @@ impl Window {
             ui.label(para(&w, ui, "An on-screen whip for Claude Code. Swing it, it cracks, and Claude gets one short instruction."));
             ui.label(para_c(&w, ui, "Made by Nader Alzghoul (NJ-Burrito).", body_size(ui), c(p.muted)));
             ui.label(para_c(&w, ui, "Free and open source under the MIT licence.", body_size(ui), c(p.muted)));
+            ui.add_space(4.0);
+            self.signature.show(ui, self.dark);
         });
         widgets::rule(ui, &p);
         ui.horizontal(|ui| {

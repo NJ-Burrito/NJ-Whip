@@ -43,7 +43,7 @@ irm https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe -
 
 ## ⬇️ احصل عليه
 
-1. نزل **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (الإصدار 0.6.0، نحو 8 ميغابايت).
+1. نزل **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (الإصدار 0.6.1، نحو 8 ميغابايت).
 2. شغله. تفتح النافذة ويظهر الشعار في منطقة الإشعارات.
 3. اقلب المفتاح إلى **تشغيل**.
 
@@ -214,6 +214,11 @@ cargo test --release
 - ⚖️ **الرخصة:** MIT، © 2026 NJ-Burrito ([LICENSE](LICENSE)).
 - 🔊 **الأصوات:** تسجيلات برخصة CC0 أو CC BY، ولكل منها إسناده في [CREDITS.md](CREDITS.md).
 - 🏷️ **مشروع مستقل:** لا صلة له بشركة Anthropic ولا تتبناه. و"Claude" و"Claude Code" علامتان تجاريتان لـ Anthropic.
+
+<p align="center"><a href="https://nj-burrito.github.io/ar/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/nj-signature-dark.gif">
+  <img src="docs/assets/nj-signature-light.gif" alt="توقيع نادر الزغول" width="360">
+</picture></a></p>
 
 ## 🧰 أدوات مجانية أخرى من NJ-Burrito
 
