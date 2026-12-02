@@ -38,6 +38,7 @@
 - [Nader Alzghoul (NJ-Burrito)](https://nj-burrito.github.io/): the author
 - [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/): by the same author
 - [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/): by the same author
+- [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/): by the same author, a light live wallpaper for Windows: your video or picture behind the icons, with a seasonal pet that only pretends.
 - [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/): by the same author
 - [Business-Wrap](https://nj-burrito.github.io/Business-Wrap/): by the same author
 - [Story-Wrap](https://nj-burrito.github.io/story-wrap/): by the same author
