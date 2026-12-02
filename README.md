@@ -220,5 +220,6 @@ cargo test --release
 | **Business-Wrap** | Arabic and English requirements documents from evidence, exported to PDF and DOCX | [Site](https://nj-burrito.github.io/Business-Wrap/) · [Code](https://github.com/NJ-Burrito/Business-Wrap) |
 | **NJ-Flush** | A free Windows RAM cleaner | [Site](https://nj-burrito.github.io/NJ-Flush/) · [Code](https://github.com/NJ-Burrito/NJ-Flush) |
 | **NJ-Sort** | Keeps your Windows desktop icons where you put them, even after File Explorer restarts | [Site](https://nj-burrito.github.io/NJ-Sort/) · [Code](https://github.com/NJ-Burrito/NJ-Sort) |
+| **NJ-Wallpaper** | A light live wallpaper for Windows: your video or picture behind the icons, with a seasonal pet that only pretends | [Site](https://nj-burrito.github.io/NJ-Wallpaper/) · [Code](https://github.com/NJ-Burrito/NJ-Wallpaper) |
 | **Story-Wrap** | A Claude Code toolkit for Arabic animated story reels | [Site](https://nj-burrito.github.io/story-wrap/) · [Code](https://github.com/NJ-Burrito/Story-Wrap) |
 | **Portfolio** | Nader Alzghoul, QA Automation Engineer in Amman, Jordan | [Site](https://nj-burrito.github.io/) |
