@@ -331,3 +331,4 @@ footer nav a{display:inline-flex;align-items:center;min-height:2.75rem;color:var
 }
 .foot-brand{display:inline-flex;align-items:center;gap:.7rem;min-height:2.75rem;margin-bottom:1rem;font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none}
 .foot-brand img{width:2.2rem;height:2.2rem;border-radius:8px}
+.foot-sig{display:block;inline-size:min(100%,18rem);margin-block:.4rem 1rem;color:var(--ink);--nj-sig-glow:var(--accent)}

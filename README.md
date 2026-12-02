@@ -42,7 +42,7 @@ irm https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe -
 
 ## ⬇️ Get it
 
-1. Download **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (version 0.6.0, about 8 MB).
+1. Download **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (version 0.6.1, about 8 MB).
 2. Run it. The window opens and the monogram appears in the tray.
 3. Flip the switch to **On**.
 
@@ -209,6 +209,11 @@ cargo test --release
 - ⚖️ **Licence:** MIT, © 2026 NJ-Burrito ([LICENSE](LICENSE)).
 - 🔊 **Sounds:** CC0 or CC BY recordings, each credited in [CREDITS.md](CREDITS.md).
 - 🏷️ **Independent:** not affiliated with or endorsed by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic.
+
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/nj-signature-dark.gif">
+  <img src="docs/assets/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
+</picture></a></p>
 
 ## 🧰 More free tools by NJ-Burrito
 

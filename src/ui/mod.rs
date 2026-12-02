@@ -22,6 +22,7 @@ mod chrome;
 mod whip_tab;
 mod message_tab;
 mod options_tab;
+mod signature;
 mod widgets;
 #[cfg(test)]
 mod sheets;
@@ -191,6 +192,8 @@ struct Window {
     cfg: Config,
     thumbs: Vec<egui::TextureHandle>,
     logos: [egui::TextureHandle; 2],
+    /// Nader Alzghoul's signature in About.
+    signature: signature::Signature,
     /// The window's words in `cfg.lang`.
     words: Rc<Words>,
     /// The word "Arabic" in Arabic, for the language choice (shown in both languages).
@@ -250,6 +253,7 @@ impl Window {
             cfg,
             thumbs,
             logos,
+            signature: signature::Signature::new(ctx),
             rec: None,
             hint: String::new(),
             status: String::new(),
