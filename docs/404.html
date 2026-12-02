@@ -3,18 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Page not found | NJ-Whip</title>
-<meta name="description" content="This page does not exist. Go to NJ-Whip, the free on-screen whip for Claude Code on Windows.">
-<link rel="icon" type="image/png" href="/NJ-Whip/assets/logo.png">
-<link rel="stylesheet" href="/NJ-Whip/assets/site.css">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1024" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF6FB" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="https://nj-burrito.github.io/NJ-Whip/assets/logo.png">
+<style>
+/* Same faces and tokens as assets/site.css (Polar Night, Glacier). Fonts are the portfolio's own /fonts/, as the site declares them. */
+@font-face{font-family:"Thmanyah Serif Display";font-weight:700;font-style:normal;font-display:swap;src:url("https://nj-burrito.github.io/fonts/thmanyahserifdisplay-Bold.woff2") format("woff2")}
+@font-face{font-family:"Thmanyah Sans";font-weight:500;font-style:normal;font-display:swap;src:url("https://nj-burrito.github.io/fonts/thmanyahsans-Medium.woff2") format("woff2")}
+@font-face{font-family:"Thmanyah Sans";font-weight:900;font-style:normal;font-display:swap;src:url("https://nj-burrito.github.io/fonts/thmanyahsans-Black.woff2") format("woff2")}
+:root { color-scheme:dark light; --bg:#0A1024; --panel:#121B38; --ink:#F2F7FF; --muted:#A9B8D6; --accent:#8FDCFF; --line:#24305A; --btn:#8FDCFF; --btn-ink:#0A1024;
+  --display:"Thmanyah Serif Display",ui-serif,serif; --sans:"Thmanyah Sans",system-ui,sans-serif; --ease:cubic-bezier(.22,1,.36,1); }
+@media (prefers-color-scheme: light) { :root { --bg:#EEF6FB; --panel:#fff; --ink:#0B2540; --muted:#33485E; --accent:#1E7FD8; --line:#D3E3EF; --btn:#0B2540; --btn-ink:#fff; } }
+*,*::before,*::after { box-sizing:border-box; }
+body { margin:0; min-height:100dvh; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); font:500 1.125rem/1.65 var(--sans); overflow-x:clip; -webkit-font-smoothing:antialiased; }
+html[lang=ar] body { font-size:1.25rem; line-height:1.85; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:4px; }
+a { color:inherit; }
+header, main { width:100%; max-width:72rem; margin-inline:auto; padding-inline:clamp(1rem,4vw,2.5rem); }
+header { padding-block:1.2rem; display:flex; }
+.brand { display:inline-flex; align-items:center; gap:.7rem; font:900 1.15rem/1 var(--sans); text-decoration:none; min-height:44px; }
+.brand img { width:34px; height:34px; display:block; }
+main { flex:1; display:flex; flex-direction:column; justify-content:center; padding-block:2rem 4rem; position:relative; }
+
+/* the address, split along a crack. Both halves are the same text, clipped by one jagged line. */
+.cut { position:relative; width:max-content; max-width:100%; margin-block:2.2rem 1.6rem; font:700 clamp(1.6rem,6.2vw,4.4rem)/1.12 var(--display); font-style:italic; }
+.cut .t { direction:ltr; unicode-bidi:isolate; overflow-wrap:anywhere; letter-spacing:-.01em; }
+.cut .a { clip-path:polygon(0 0,calc(50% + 0.1em) 0%,calc(50% - 0.14em) 14%,calc(50% + 0.15em) 30%,calc(50% - 0.15em) 47%,calc(50% + 0.14em) 63%,calc(50% - 0.12em) 80%,calc(50% + 0.1em) 100%,0 100%); transform:translate(-.17em,-.05em) rotate(-1.6deg); transform-origin:100% 100%; }
+.cut .b { position:absolute; inset:0; clip-path:polygon(calc(50% + 0.1em) 0%,calc(50% - 0.14em) 14%,calc(50% + 0.15em) 30%,calc(50% - 0.15em) 47%,calc(50% + 0.14em) 63%,calc(50% - 0.12em) 80%,calc(50% + 0.1em) 100%,100% 100%,100% 0); transform:translate(.17em,.1em) rotate(2deg); transform-origin:0 0; color:var(--muted); }
+.cut svg { position:absolute; top:-.1em; left:calc(50% - 1.5em); height:calc(100% + .2em); width:3em; overflow:visible; pointer-events:none; }
+.cut path { fill:none; stroke:var(--accent); stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.cut .main { stroke-width:3; filter:drop-shadow(0 0 5px var(--accent)); } .cut .hair { stroke-width:1; opacity:.7; }
+.go .a { animation:lA .34s var(--ease) .35s both; } .go .b { animation:lB .34s var(--ease) .35s both; }
+.go .cut svg { animation:draw .18s linear .3s both; }
+.go .hair { opacity:0; animation:fade .3s ease-out .5s forwards; }
+@keyframes lA { from { transform:none; } } @keyframes lB { from { transform:none; } }
+@keyframes draw { from { clip-path:inset(-20% -100% 100% -100%); } to { clip-path:inset(-20% -100% -20% -100%); } } @keyframes fade { to { opacity:.7; } }
+.go .cut { animation:shake .22s linear .34s; }
+@keyframes shake { 25% { translate:-3px 1px; } 60% { translate:3px -1px; } }
+
+h1 { font-size:clamp(2.4rem,5vw,4rem); line-height:1.08; letter-spacing:-.01em; font:700 clamp(2.4rem,5vw,4rem)/1.08 var(--display); margin:0; }
+html[lang=ar] h1 { line-height:1.4; letter-spacing:0; }
+p { margin:.6rem 0 0; color:var(--muted); max-width:34rem; text-wrap:pretty; }
+.actions { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.8rem; }
+.btn { display:inline-flex; align-items:center; min-height:3.25rem; padding:.7rem 1.5rem; border-radius:999px; border:2px solid var(--btn); background:var(--btn); color:var(--btn-ink); font:900 1.125rem/1.2 var(--sans); text-decoration:none; transition:transform .15s var(--ease),box-shadow .15s; }
+.btn.quiet { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn:hover { box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 35%,transparent); transform:translateY(-1px); }
+.btn.quiet:hover { border-color:var(--accent); }
+.btn:active { transform:scale(.96); }
+/* hairline fractures, as in the hero art, running off the corner */
+.web { position:absolute; inset-inline-end:0; bottom:1rem; width:min(46vw,22rem); opacity:.35; pointer-events:none; }
+[dir=rtl] .web { transform:scaleX(-1); }
+.web path { fill:none; stroke:var(--accent); stroke-width:1.2; stroke-linecap:round; }
+[hidden] { display:none !important; }
+@media (max-width:560px) { .web { display:none; } }
+@media (prefers-reduced-motion: reduce) { .go .a,.go .b,.go .cut svg,.go .hair,.go .cut { animation:none; } .go .hair { opacity:.7; } .btn { transition:none; } }
+</style>
 </head>
 <body>
+<header><a class="brand" href="https://nj-burrito.github.io/NJ-Whip/"><img src="https://nj-burrito.github.io/NJ-Whip/assets/logo.png" alt="" width="34" height="34"><span dir="ltr">NJ-Whip</span></a></header>
 <main id="main">
-  <div class="wrap">
-    <h1>Page not found</h1>
-    <p>That page is not here. <a href="/NJ-Whip/">Go to NJ-Whip</a> (English) or <a href="/NJ-Whip/ar/" hreflang="ar" lang="ar">الصفحة العربية</a>.</p>
+  <div class="cut" aria-hidden="true">
+    <div class="t a"></div><div class="t b"></div>
+    <svg viewBox="0 0 30 100" preserveAspectRatio="none"><path class="main" d="M16.0 0 L13.6 14 L16.5 30 L13.5 47 L16.4 63 L13.8 80 L16.0 100"/><path class="hair" d="M13.6 14L8 17L4 25M16.5 30L22 28L26 34M13.5 47L9 52L5 62M16.4 63L21 68L25 78M13.8 80L10 85"/></svg>
   </div>
+  <svg class="web" viewBox="0 0 240 120" aria-hidden="true"><path d="M240 100L180 84L150 96L96 74M150 96L138 118M180 84L172 60L150 48M96 74L70 80L40 62M96 74L88 50"/></svg>
+  <div lang="en">
+    <h1>Cracked.</h1>
+    <p>That address went somewhere that doesn't exist.</p>
+    <div class="actions">
+      <a class="btn" href="https://nj-burrito.github.io/NJ-Whip/">NJ-Whip home</a>
+      <a class="btn quiet" href="https://nj-burrito.github.io/NJ-Whip/ar/" hreflang="ar" lang="ar" dir="rtl">الصفحة الرئيسية (العربية)</a>
+    </div>
+  </div>
+  <div lang="ar" dir="rtl" hidden>
+    <h1>فرقعة.</h1>
+    <p>هذا العنوان ذهب إلى مكان غير موجود.</p>
+    <div class="actions">
+      <a class="btn" href="https://nj-burrito.github.io/NJ-Whip/ar/">الصفحة الرئيسية لـ NJ-Whip</a>
+      <a class="btn quiet" href="https://nj-burrito.github.io/NJ-Whip/" hreflang="en" lang="en" dir="ltr">NJ-Whip home (English)</a>
+    </div>
+  </div>
+  <p class="sr" hidden></p>
 </main>
+<script>
+(function () {
+  var h = document.documentElement, p = location.pathname, shown = p, ar = /^\/NJ-Whip\/ar(\/|$)/i.test(p);
+  try { shown = decodeURIComponent(p); } catch (e) { shown = p; } // malformed %-escape: show the raw path
+  if (ar) {
+    h.lang = "ar"; h.dir = "rtl"; document.title = "الصفحة غير موجودة | NJ-Whip";
+    document.querySelector('main > [lang="ar"]').hidden = false; document.querySelector('main > [lang="en"]').hidden = true;
+  }
+  document.querySelectorAll(".cut .t").forEach(function (e) { e.textContent = shown; });
+  // the cracked address is decoration; the same words stay readable for a screen reader
+  var s = document.querySelector(".sr"); s.textContent = shown; s.hidden = false;
+  s.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) h.classList.add("go");
+})();
+</script>
 </body>
 </html>
