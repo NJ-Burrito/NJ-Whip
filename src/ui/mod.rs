@@ -191,7 +191,7 @@ fn read_errors() -> String {
 struct Window {
     cfg: Config,
     thumbs: Vec<egui::TextureHandle>,
-    logos: [egui::TextureHandle; 2],
+    logo: egui::TextureHandle,
     /// Nader Alzghoul's signature in About.
     signature: signature::Signature,
     /// The window's words in `cfg.lang`.
@@ -237,10 +237,8 @@ impl Window {
     fn build(ctx: &egui::Context) -> Self {
         load_fonts(ctx);
         let thumbs = ALL.iter().map(|&id| texture(ctx, &format!("whip-{id:?}"), &whip_thumb(id))).collect();
-        let logos = [
-            texture(ctx, "logo-light", &brand::monogram(96, &GLACIER, false)),
-            texture(ctx, "logo-dark", &brand::monogram(96, &POLAR_NIGHT, false)),
-        ];
+        let logo = egui::ColorImage::from_rgba_unmultiplied([128, 128], &brand::logo(128));
+        let logo = ctx.load_texture("logo", logo, egui::TextureOptions::LINEAR);
         let (cfg, cfg_stamp) = config::load();
         let cfg = cfg.unwrap_or_default();
         let sound = Sound::new(cfg.volume, cfg.sfx_volume);
@@ -252,7 +250,7 @@ impl Window {
             update: Arc::new(Mutex::new(Update::Idle)),
             cfg,
             thumbs,
-            logos,
+            logo,
             signature: signature::Signature::new(ctx),
             rec: None,
             hint: String::new(),
@@ -522,13 +520,12 @@ fn load_fonts(ctx: &egui::Context) {
 }
 
 pub fn run() {
-    let icon = brand::monogram(256, &POLAR_NIGHT, true);
     let opts = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title(TITLE)
             .with_inner_size([560.0, 760.0])
             .with_min_inner_size([480.0, 520.0])
-            .with_icon(egui::IconData { rgba: brand::straight_rgba(&icon), width: 256, height: 256 }),
+            .with_icon(egui::IconData { rgba: brand::logo(256).into_raw(), width: 256, height: 256 }),
         ..Default::default()
     };
     let engine = std::sync::Arc::new(std::sync::Mutex::new(None::<std::thread::JoinHandle<()>>));

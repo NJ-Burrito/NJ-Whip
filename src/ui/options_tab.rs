@@ -66,7 +66,7 @@ impl Window {
         let rtl = self.rtl();
         ui.horizontal(|ui| {
             ui.with_layout(widgets::row_layout(rtl), |ui| {
-                ui.add(egui::Image::new(&self.logos[self.dark as usize]).fit_to_exact_size(Vec2::splat(60.0)));
+                ui.add(egui::Image::new(&self.logo).fit_to_exact_size(Vec2::splat(60.0)));
                 ui.with_layout(widgets::col_layout(rtl), |ui| {
                     ui.spacing_mut().item_spacing.y = 2.0;
                     ui.label(RichText::new("NJ-Whip").size(26.0).family(FontFamily::Name("display".into())));

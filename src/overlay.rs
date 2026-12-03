@@ -3,7 +3,7 @@
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use tiny_skia::{Pixmap, Rect};
-use windows::core::w;
+use windows::core::{w, PCWSTR};
 use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Gdi::*;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
@@ -13,10 +13,21 @@ use windows::Win32::UI::WindowsAndMessaging::*;
 /// Set by the window procedure on `WM_LBUTTONDOWN`; the app loop takes it.
 pub static CLICKED: AtomicBool = AtomicBool::new(false);
 
+/// The overlay's window class: a second start of the exe finds the running copy by it (main.rs).
+pub const CLASS: PCWSTR = w!("NJWhipOverlay");
+/// Posted to the overlay by a second start of the exe: open the settings window.
+pub const WM_OPEN: u32 = WM_APP + 1;
+/// Set by the window procedure on `WM_OPEN`; the app loop takes it.
+pub static OPEN: AtomicBool = AtomicBool::new(false);
+
 extern "system" fn wndproc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     match m {
         WM_LBUTTONDOWN => {
             CLICKED.store(true, Ordering::Relaxed);
+            LRESULT(0)
+        }
+        WM_OPEN => {
+            OPEN.store(true, Ordering::Relaxed);
             LRESULT(0)
         }
         WM_MOUSEACTIVATE => LRESULT(MA_NOACTIVATE as isize),
@@ -105,17 +116,16 @@ impl Overlay {
     pub fn new() -> Result<Overlay, String> {
         unsafe {
             let hinst = GetModuleHandleW(None).map_err(|e| e.to_string())?;
-            let class = w!("NJWhipOverlay");
             let wc = WNDCLASSW {
                 lpfnWndProc: Some(wndproc),
                 hInstance: hinst.into(),
-                lpszClassName: class,
+                lpszClassName: CLASS,
                 ..Default::default()
             };
             RegisterClassW(&wc);
             let hwnd = CreateWindowExW(
                 WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TRANSPARENT,
-                class,
+                CLASS,
                 // Not the Settings window's title: a second launch finds that window by title (main.rs).
                 w!("NJ-Whip overlay"),
                 WS_POPUP,

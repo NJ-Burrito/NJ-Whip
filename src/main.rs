@@ -27,10 +27,10 @@ mod whipdraw;
 mod whips;
 
 use windows::core::{w, HSTRING};
-use windows::Win32::Foundation::{CloseHandle, GetLastError, ERROR_ALREADY_EXISTS};
+use windows::Win32::Foundation::{CloseHandle, GetLastError, ERROR_ALREADY_EXISTS, LPARAM, WPARAM};
 use windows::Win32::System::Threading::CreateMutexW;
 use windows::Win32::UI::HiDpi::{SetProcessDpiAwarenessContext, DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2};
-use windows::Win32::UI::WindowsAndMessaging::{FindWindowW, SetForegroundWindow, ShowWindow, SW_RESTORE, SW_SHOW};
+use windows::Win32::UI::WindowsAndMessaging::{AllowSetForegroundWindow, FindWindowW, PostMessageW, SetForegroundWindow, ShowWindow, ASFW_ANY, SW_RESTORE, SW_SHOW};
 
 fn main() {
     unsafe {
@@ -45,8 +45,13 @@ fn main() {
             }
             tries -= 1;
             if tries == 0 {
-                // Already running: bring its window forward instead of starting a second copy.
-                if let Ok(h) = FindWindowW(None, &HSTRING::from(ui::TITLE)) {
+                // Already running: that copy opens its own window. Shown from here, winit would still
+                // count it as hidden, and the window's X (which hides it) would do nothing.
+                if let Ok(h) = FindWindowW(overlay::CLASS, None) {
+                    let _ = AllowSetForegroundWindow(ASFW_ANY);
+                    let _ = PostMessageW(h, overlay::WM_OPEN, WPARAM(0), LPARAM(0));
+                } else if let Ok(h) = FindWindowW(None, &HSTRING::from(ui::TITLE)) {
+                    // Its engine failed to start: the window is already shown and its X quits.
                     let _ = ShowWindow(h, SW_SHOW);
                     let _ = ShowWindow(h, SW_RESTORE);
                     let _ = SetForegroundWindow(h);

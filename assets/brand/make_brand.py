@@ -435,7 +435,7 @@ def build_all():
     render_icon(512).save(docs / "logo.png")
     render_icon(512).save(docs / "icon-512.png")
     render_icon(180, radius=0).save(docs / "apple-touch-icon.png")
-    write_ico(ROOT / "assets" / "icon.ico", [16, 24, 32, 48, 64, 128, 256])
+    write_ico(ROOT / "assets" / "icon.ico", [16, 20, 24, 32, 40, 48, 64, 128, 256])
     write_ico(docs / "favicon.ico", [16, 32, 48])
     for name, pal in (("dark", DARK_TILE), ("light", GLYPH_LIGHT)):
         ll, lw = lockup_layers(DARK_TILE, pal)

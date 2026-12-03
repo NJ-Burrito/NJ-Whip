@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/logo.png" alt="The NJ monogram: an N and a J whose top unfurls into a lash" width="96"></p>
+<p align="center"><img src="docs/assets/logo.png" alt="The NJ-Whip logo: an N and a J made of a whip" width="96"></p>
 
 <h1 align="center">NJ-Whip</h1>
 
@@ -47,8 +47,8 @@ irm https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe -
 
 ## ⬇️ Get it
 
-1. Download **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (version 0.6.1, about 8 MB).
-2. Run it. The window opens and the monogram appears in the tray.
+1. Download **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (version 0.6.2, about 8 MB).
+2. Run it. The window opens and the NJ logo appears in the tray.
 3. Flip the switch to **On**.
 
 - 🖥️ **Needs:** Windows 10 (2004 or later) or Windows 11.

@@ -12,7 +12,7 @@ use crate::rage::{Combo, Heat};
 use crate::render::{Canvas, ComboView, Scene};
 use crate::sound::{self, Sound};
 use crate::swing::{Event, Swing};
-use crate::{brand, effects, messages, whips};
+use crate::{effects, messages, whips};
 use eframe::egui;
 use std::sync::atomic::{AtomicBool, AtomicU32};
 use global_hotkey::hotkey::HotKey;
@@ -92,27 +92,11 @@ fn log_error(msg: &str) {
     }
 }
 
-/// Is the Windows taskbar light? (HKCU ... Themes\Personalize\SystemUsesLightTheme)
-pub fn taskbar_is_light() -> bool {
-    use windows::Win32::System::Registry::{RegGetValueW, HKEY_CURRENT_USER, RRF_RT_REG_DWORD};
-    let mut v: u32 = 0;
-    let mut n = 4u32;
-    let r = unsafe {
-        RegGetValueW(HKEY_CURRENT_USER, windows::core::w!("Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize"),
-            windows::core::w!("SystemUsesLightTheme"), RRF_RT_REG_DWORD, None, Some(&mut v as *mut u32 as *mut _), Some(&mut n))
-    };
-    r.is_ok() && v == 1
-}
-
-/// The NJ monogram for the tray, coloured for the taskbar's theme and drawn from the vector at
-/// exactly the pixel size the tray slot has (16 at 100%, 24 at 150%, 32 at 200% ...), so Windows
-/// never has to rescale a bitmap.
+/// The exe's own icon (assets/icon.ico, resource 1) at the pixel size the tray slot has.
 fn tray_icon() -> Option<Icon> {
     use windows::Win32::UI::WindowsAndMessaging::{GetSystemMetrics, SM_CXSMICON};
-    let pal = if taskbar_is_light() { brand::GLACIER } else { brand::POLAR_NIGHT };
-    let size = (unsafe { GetSystemMetrics(SM_CXSMICON) }).clamp(16, 128) as u32;
-    let pm = brand::monogram(size, &pal, false);
-    Icon::from_rgba(brand::straight_rgba(&pm), size, size).ok()
+    let size = unsafe { GetSystemMetrics(SM_CXSMICON) } as u32;
+    Icon::from_resource(1, Some((size, size))).ok()
 }
 
 struct Whip {
@@ -152,7 +136,6 @@ struct App {
     tip_img: Option<crate::tipimg::Tip>,
     fx: effects::Fx,
     ctx: egui::Context,
-    tray_light: bool,
     hotkeys: GlobalHotKeyManager,
     /// The registered hotkeys (None while OFF, or when one could not be registered).
     crack_key: Option<HotKey>,
@@ -175,7 +158,8 @@ struct App {
     menu: [MenuItem; 2],
     open_id: MenuId,
     quit_id: MenuId,
-    tray: TrayIcon,
+    /// Kept alive: dropping it removes the icon.
+    _tray: TrayIcon,
 }
 
 impl App {
@@ -214,7 +198,6 @@ impl App {
             glyphs: Glyphs::load(),
             fx: effects::Fx::default(),
             ctx,
-            tray_light: taskbar_is_light(),
             hotkeys,
             crack_key: None,
             toggle_key: None,
@@ -230,7 +213,7 @@ impl App {
             open_id: open.id().clone(),
             quit_id: quit.id().clone(),
             menu: [open, quit],
-            tray,
+            _tray: tray,
         };
         // ON = the tool is live (hotkeys, cracks); the whip only appears with the show/hide hotkey.
         app.sound.set_loadout(sound::loadout(&app.cfg));
@@ -281,13 +264,8 @@ impl App {
         let _ = std::fs::write(path, problems.join("\n"));
     }
 
-    /// The 1 s timer: follow the taskbar's theme, pick up config edits.
+    /// The 1 s timer: pick up config edits.
     fn on_timer(&mut self) {
-        let light = taskbar_is_light();
-        if light != self.tray_light {
-            self.tray_light = light;
-            let _ = self.tray.set_icon(tray_icon());
-        }
         if config::mtime() != self.cfg_mtime {
             self.reload_config();
         }
@@ -370,6 +348,9 @@ impl App {
     fn pump(&mut self) {
         if overlay::CLICKED.swap(false, Ordering::Relaxed) && self.held() {
             self.crack(false, 0);
+        }
+        if overlay::OPEN.swap(false, Ordering::Relaxed) {
+            self.show_window();
         }
         while let Ok(ev) = GlobalHotKeyEvent::receiver().try_recv() {
             if ev.state() != HotKeyState::Pressed {
