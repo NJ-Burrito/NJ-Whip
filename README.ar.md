@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-<p align="center"><img src="docs/assets/logo.png" alt="شعار NJ: حرفا N وJ وأعلاهما ينفتح على هيئة سوط" width="96"></p>
+<p align="center"><img src="docs/assets/logo.png" alt="شعار NJ: حرفا N وJ وحرف J على هيئة سوط" width="96"></p>
 
 <h1 align="center">NJ-Whip</h1>
 
@@ -43,7 +43,7 @@ irm https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe -
 
 ## ⬇️ احصل عليه
 
-1. نزل **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (الإصدار 0.6.1، نحو 8 ميغابايت).
+1. نزل **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (الإصدار 0.6.2، نحو 8 ميغابايت).
 2. شغله. تفتح النافذة ويظهر الشعار في منطقة الإشعارات.
 3. اقلب المفتاح إلى **تشغيل**.
 

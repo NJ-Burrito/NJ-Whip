@@ -36,8 +36,7 @@ impl Window {
     pub(super) fn header(&mut self, ui: &mut egui::Ui) {
         let w = self.words.clone();
         ui.horizontal(|ui| {
-            let logo = &self.logos[self.dark as usize];
-            ui.add(egui::Image::new(logo).fit_to_exact_size(Vec2::splat(44.0)));
+            ui.add(egui::Image::new(&self.logo).fit_to_exact_size(Vec2::splat(44.0)));
             ui.vertical(|ui| {
                 ui.add_space(2.0);
                 ui.label(RichText::new("NJ-Whip").size(26.0).family(FontFamily::Name("display".into())));
