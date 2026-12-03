@@ -5,7 +5,7 @@
 - [Website, English](https://nj-burrito.github.io/NJ-Whip/): how it works, the 15 whips, the heat meter, what a crack types, honest notes, privacy, download
 - [Website, Arabic](https://nj-burrito.github.io/NJ-Whip/ar/): the same page in Arabic
 - [Download NJ-Whip.exe](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe): one small exe, about 8 MB, no installer
-- [All releases](https://github.com/NJ-Burrito/NJ-Whip/releases/latest): version 0.6.2 at the time of writing
+- [All releases](https://github.com/NJ-Burrito/NJ-Whip/releases/latest): version 0.6.3 at the time of writing
 - [Source code](https://github.com/NJ-Burrito/NJ-Whip): Rust source, README, MIT licence
 
 ## Answers

@@ -11,7 +11,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use crate::config::Config;
-use crate::whips::{self, WhipDef};
+use crate::whips::{self, WhipDef, WhipId};
 
 macro_rules! clip {
     ($name:ident, $file:literal) => {
@@ -58,13 +58,9 @@ fn whoosh_volume(volume: f32, power: f32) -> f32 {
     volume * (0.2 + 0.5 * power.clamp(0.0, 1.0))
 }
 
-/// A whip's own clips (a trumpet, a "yeehaw") would pile up over a streak of cracks: after
-/// they play they rest until they have ended and this long has passed. Cracks in between are
-/// cracks only.
-const EXTRAS_REST: Duration = Duration::from_secs(1);
-
-fn extras_due(rest_until: Option<Instant>, now: Instant) -> bool {
-    rest_until.is_none_or(|t| now >= t)
+/// A special whip's sound would pile up over a streak of cracks: it plays again only after it has ended.
+fn sound_due(playing_until: Option<Instant>, now: Instant) -> bool {
+    playing_until.is_none_or(|t| now >= t)
 }
 
 /// Sound bytes: built into the exe, or read from the user's own file. Cloning shares the bytes.
@@ -159,8 +155,9 @@ pub fn chosen_cracks(def: &WhipDef, picked: Option<&[String]>) -> Vec<&'static C
 pub struct Loadout {
     cracks: Vec<Clip>,
     extras: Vec<Clip>,
-    /// The longest extra, measured once here.
-    extras_len: Duration,
+    /// How long the whip's whole sound plays (its longest clip), measured once here. Zero for the
+    /// Classic's plain leather: those cracks may overlap.
+    length: Duration,
 }
 
 pub fn sfx_dir() -> PathBuf {
@@ -179,7 +176,7 @@ pub fn load_sfx(path: &Path) -> Option<Clip> {
 /// own sound as the whip's extra in place of the built-in ones.
 pub fn loadout(cfg: &Config) -> Loadout {
     let def = whips::def(cfg.whip);
-    let cracks = chosen_cracks(def, cfg.custom_cracks.get(&cfg.whip).map(Vec::as_slice))
+    let cracks: Vec<Clip> = chosen_cracks(def, cfg.custom_cracks.get(&cfg.whip).map(Vec::as_slice))
         .into_iter()
         .map(|s| Clip::Static(s.bytes))
         .collect();
@@ -187,8 +184,10 @@ pub fn loadout(cfg: &Config) -> Loadout {
         Some(own) => vec![own],
         None => def.sounds.iter().map(|b| Clip::Static(b)).collect(),
     };
-    let extras_len = extras.iter().filter_map(|c| measure(c.clone(), Duration::from_secs(60))).max().unwrap_or_default();
-    Loadout { cracks, extras, extras_len }
+    let special = cfg.whip != WhipId::Classic || !extras.is_empty();
+    let clips = cracks.iter().chain(&extras).filter(|_| special);
+    let length = clips.filter_map(|c| measure(c.clone(), Duration::from_secs(60))).max().unwrap_or_default();
+    Loadout { cracks, extras, length }
 }
 
 /// Why a picked sound file was refused. `line()` is the English message (the window translates it).
@@ -245,9 +244,8 @@ pub fn remove_sfx(dir: &Path, name: &str) {
 }
 
 enum Cmd {
-    /// One random crack of the loadout, plus its extras unless they are resting; `always` plays
-    /// the extras even while resting (a whip was picked or tested).
-    Crack(bool),
+    /// One random crack of the loadout plus its extras, unless the last one is still playing.
+    Crack,
     /// Replace the loadout (the old one is dropped).
     Loadout(Loadout),
     /// One clip, by hand (a preview in the window); `extra` = at the extras' volume.
@@ -267,7 +265,7 @@ impl Sound {
         let (tx, rx) = mpsc::channel();
         // If the thread cannot start, `rx` is dropped and every send fails silently: no sound.
         let _ = std::thread::Builder::new().name("nj-whip-audio".into()).spawn(move || {
-            Audio { sink: None, last_used: None, volume, sfx_volume, extras_rest: None, loadout: Loadout::default() }.run(rx)
+            Audio { sink: None, last_used: None, volume, sfx_volume, playing_until: None, loadout: Loadout::default() }.run(rx)
         });
         Sound { tx }
     }
@@ -280,15 +278,10 @@ impl Sound {
         let _ = self.tx.send(Cmd::Loadout(loadout));
     }
 
-    /// One random crack of the loadout, plus the whip's extras on top unless they are resting
-    /// (see `EXTRAS_REST`).
+    /// The whip's whole sound: one random crack of the loadout plus its extras. Silent while a
+    /// special whip's last one is still playing (see `sound_due`).
     pub fn crack(&self) {
-        let _ = self.tx.send(Cmd::Crack(false));
-    }
-
-    /// A whip's whole sound, asked for by hand (picked or tested in the window): always in full.
-    pub fn preview(&self) {
-        let _ = self.tx.send(Cmd::Crack(true));
+        let _ = self.tx.send(Cmd::Crack);
     }
 
     /// One clip on its own (`extra`: at the whips' own sounds' volume).
@@ -310,8 +303,8 @@ struct Audio {
     last_used: Option<Instant>,
     volume: f32,
     sfx_volume: f32,
-    /// The whips' own clips play again from this moment on.
-    extras_rest: Option<Instant>,
+    /// The whip's sound plays again from this moment on.
+    playing_until: Option<Instant>,
     loadout: Loadout,
 }
 
@@ -336,20 +329,21 @@ impl Audio {
             Cmd::Volume(v, sfx) => (self.volume, self.sfx_volume) = (v, sfx),
             Cmd::Loadout(l) => {
                 self.loadout = l;
-                self.extras_rest = None;
+                self.playing_until = None;
             }
             Cmd::Play(clip, extra) => self.play_bytes(clip, if extra { self.sfx_volume } else { self.volume }),
-            Cmd::Crack(always) => {
+            Cmd::Crack => {
+                let now = Instant::now();
+                if !sound_due(self.playing_until, now) {
+                    return;
+                }
+                self.playing_until = Some(now + self.loadout.length);
                 if !self.loadout.cracks.is_empty() {
                     let clip = self.loadout.cracks[fastrand::usize(..self.loadout.cracks.len())].clone();
                     self.play_bytes(clip, self.volume);
                 }
-                let now = Instant::now();
-                if !self.loadout.extras.is_empty() && (always || extras_due(self.extras_rest, now)) {
-                    for clip in self.loadout.extras.clone() {
-                        self.play_bytes(clip, self.sfx_volume);
-                    }
-                    self.extras_rest = Some(now + self.loadout.extras_len + EXTRAS_REST);
+                for clip in self.loadout.extras.clone() {
+                    self.play_bytes(clip, self.sfx_volume);
                 }
             }
             Cmd::Whoosh(power, weight) => {
@@ -395,7 +389,7 @@ impl Audio {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::whips::{WhipId, ALL};
+    use crate::whips::ALL;
 
     #[test]
     fn whoosh_is_short_quiet_at_both_ends_and_longer_when_heavy() {
@@ -406,6 +400,29 @@ mod tests {
             assert!(w.iter().all(|s| s.abs() <= 1.0));
             assert!(w[0].abs() < 0.01 && w[w.len() - 1].abs() < 0.01, "no click at the ends");
             assert!(w.iter().any(|s| s.abs() > 0.05), "audible");
+        }
+    }
+
+    /// Volume 0: the rule runs, no audio device is opened.
+    #[test]
+    fn a_special_whips_sound_waits_until_the_last_one_has_ended() {
+        for &whip in ALL.iter() {
+            let loadout = loadout(&Config { whip, ..Config::default() });
+            let length = loadout.length;
+            let mut a = Audio { sink: None, last_used: None, volume: 0.0, sfx_volume: 0.0, playing_until: None, loadout };
+            a.handle(Cmd::Crack);
+            let first = a.playing_until.unwrap();
+            std::thread::sleep(Duration::from_millis(2));
+            a.handle(Cmd::Crack);
+            if whip == WhipId::Classic {
+                assert!(a.playing_until.unwrap() > first, "plain leather cracks every time");
+                continue;
+            }
+            assert!(length > Duration::from_millis(200), "{whip:?}");
+            assert_eq!(a.playing_until, Some(first), "{whip:?}: a crack during the sound adds none");
+            a.playing_until = Some(Instant::now());
+            a.handle(Cmd::Crack);
+            assert!(a.playing_until.unwrap() > first, "{whip:?}: it plays again once it has ended");
         }
     }
 
@@ -540,14 +557,14 @@ mod tests {
         let mut cfg = Config { whip: WhipId::Zen, ..Config::default() };
         let base = loadout(&cfg);
         assert_eq!((base.cracks.len(), base.extras.len()), (1, 1), "Zen: its crack and its gong");
-        assert!(base.extras_len > Duration::ZERO);
+        assert!(base.length > Duration::ZERO);
 
         cfg.custom_cracks.insert(WhipId::Zen, vec!["storm".into(), "neon".into(), "leather-1".into()]);
         cfg.custom_sfx.insert(WhipId::Zen, file.clone());
         let own = loadout(&cfg);
         assert_eq!(own.cracks.len(), 3);
         assert!(matches!(own.extras[..], [Clip::Owned(_)]), "the user's sound, not the gong");
-        assert!((own.extras_len.as_secs_f32() - 1.0).abs() < 0.05);
+        assert!((own.length.as_secs_f32() - 1.4).abs() < 0.05, "the storm crack is the longest clip");
 
         // a missing file falls back to the built-in extras
         cfg.custom_sfx.insert(WhipId::Zen, dir.join("gone.wav"));
