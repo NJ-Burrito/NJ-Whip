@@ -10,6 +10,11 @@
   <a href="https://nj-burrito.github.io/NJ-Whip/"><img src="docs/assets/hero.gif" alt="NJ-Whip in three beats: the whip appears on the mouse, a swing cracks it and leaves its landing mark, and the instruction is typed into a Claude Code prompt. Then the next whip." width="960"></a>
 </p>
 
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/nj-signature-dark.gif">
+  <img src="docs/assets/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
+</picture></a></p>
+
 <p align="center">
   <a href="https://github.com/NJ-Burrito/NJ-Whip/releases/latest"><img src="https://img.shields.io/github/v/release/NJ-Burrito/NJ-Whip?label=release&color=8fdcff&labelColor=0a1024" alt="Release"></a>
   <a href="https://github.com/NJ-Burrito/NJ-Whip/actions/workflows/ci.yml"><img src="https://github.com/NJ-Burrito/NJ-Whip/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -209,11 +214,6 @@ cargo test --release
 - ⚖️ **Licence:** MIT, © 2026 NJ-Burrito ([LICENSE](LICENSE)).
 - 🔊 **Sounds:** CC0 or CC BY recordings, each credited in [CREDITS.md](CREDITS.md).
 - 🏷️ **Independent:** not affiliated with or endorsed by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic.
-
-<p align="center"><a href="https://nj-burrito.github.io/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/nj-signature-dark.gif">
-  <img src="docs/assets/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
-</picture></a></p>
 
 ## 🧰 More free tools by NJ-Burrito
 

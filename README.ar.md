@@ -12,6 +12,11 @@
   <a href="https://nj-burrito.github.io/NJ-Whip/ar/"><img src="docs/assets/hero-ar.gif" alt="NJ-Whip في ثلاث خطوات: يظهر السوط عند مؤشر الفأرة، ثم تفرقعه حركة واحدة فيترك أثره في موضع السقوط، ثم تكتب التعليمة في نافذة Claude Code. ثم السوط التالي." width="960"></a>
 </p>
 
+<p align="center"><a href="https://nj-burrito.github.io/ar/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/nj-signature-dark.gif">
+  <img src="docs/assets/nj-signature-light.gif" alt="توقيع نادر الزغول" width="360">
+</picture></a></p>
+
 <p align="center">
   <a href="https://github.com/NJ-Burrito/NJ-Whip/releases/latest"><img src="https://img.shields.io/github/v/release/NJ-Burrito/NJ-Whip?label=release&color=8fdcff&labelColor=0a1024" alt="الإصدار"></a>
   <a href="https://github.com/NJ-Burrito/NJ-Whip/actions/workflows/ci.yml"><img src="https://github.com/NJ-Burrito/NJ-Whip/actions/workflows/ci.yml/badge.svg" alt="الفحص الآلي"></a>
@@ -214,11 +219,6 @@ cargo test --release
 - ⚖️ **الرخصة:** MIT، © 2026 NJ-Burrito ([LICENSE](LICENSE)).
 - 🔊 **الأصوات:** تسجيلات برخصة CC0 أو CC BY، ولكل منها إسناده في [CREDITS.md](CREDITS.md).
 - 🏷️ **مشروع مستقل:** لا صلة له بشركة Anthropic ولا تتبناه. و"Claude" و"Claude Code" علامتان تجاريتان لـ Anthropic.
-
-<p align="center"><a href="https://nj-burrito.github.io/ar/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/nj-signature-dark.gif">
-  <img src="docs/assets/nj-signature-light.gif" alt="توقيع نادر الزغول" width="360">
-</picture></a></p>
 
 ## 🧰 أدوات مجانية أخرى من NJ-Burrito
 
