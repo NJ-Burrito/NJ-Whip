@@ -313,10 +313,10 @@ impl App {
             WM_RELOAD => self.reload_config(),
             WM_RESET => self.type_reset(),
             WM_TEST => {
-                self.sound.preview();
+                self.sound.crack();
                 self.start_burst();
             }
-            WM_SOUND => self.sound.preview(),
+            WM_SOUND => self.sound.crack(),
             WM_QUIT_ENGINE => self.quit = true,
             _ => {}
         }

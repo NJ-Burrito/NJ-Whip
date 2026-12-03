@@ -113,17 +113,18 @@
   }
   function play(file, gain) { if (soundOn && audio()) clip(file).then((b) => b && soundOn && out(b, gain)); }
   /* A crack as the app plays it (src/sound.rs): one of the whip's cracks at random, its own clips
-     on top. Those clips then rest until they have ended plus 1 s (EXTRAS_REST); `always` is the
-     app's preview (a whip was picked), which plays them anyway. */
-  let rest = 0;
-  function crackSound(w, always) {
-    play(pick(w.cracks), 0.85);
-    if (!w.sounds.length || !soundOn || !audio() || (!always && actx.currentTime < rest)) return;
-    rest = Infinity;
-    Promise.all(w.sounds.map(clip)).then((bs) => {
+     on top. A special whip's sound plays again only after it has ended; the Classic's leather
+     cracks (the only whip with several) may overlap. */
+  let until = 0, last;
+  function crackSound(w) {
+    if (!soundOn || !audio()) return;
+    if (w.cracks.length > 1) return play(pick(w.cracks), 0.85);
+    if (w === last && actx.currentTime < until) return;
+    last = w; until = Infinity;
+    Promise.all([...w.cracks, ...w.sounds].map(clip)).then((bs) => {
       let long = 0;
-      bs.forEach((b) => { if (b && soundOn) { out(b, 0.6); long = Math.max(long, b.duration); } });
-      rest = actx.currentTime + long + 1;
+      bs.forEach((b, k) => { if (b && soundOn) { out(b, k ? 0.6 : 0.85); long = Math.max(long, b.duration); } });
+      if (w === last) until = actx.currentTime + long;
     });
   }
   function preload(w) { if (soundOn && audio()) [...w.cracks, ...w.sounds].forEach(clip); }
@@ -200,7 +201,7 @@
       card.addEventListener('focus', () => { if (!calm.matches && card.matches(':focus-visible')) { nod = 0.7; live(); } });
       card.addEventListener('click', () => {
         const w = cat.whips[i];
-        setSound(true); crackSound(w, true);
+        setSound(true); crackSound(w);
         live(); st.crack(0);
       });
     });
@@ -321,7 +322,7 @@
       X.stage_whip(st.id, i, st.x, st.y);
       el.style.setProperty('--hue', cat.whips[i].hue);
       preload(cat.whips[i]);
-      if (soundOn) crackSound(cat.whips[i], true);
+      if (soundOn) crackSound(cat.whips[i]);
       wake();
     }));
     $('[data-crack]', el).addEventListener('click', () => { st.crack(0); wake(); });
