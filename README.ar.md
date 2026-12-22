@@ -48,7 +48,7 @@ irm https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe -
 
 ## ⬇️ احصل عليه
 
-1. نزل **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (الإصدار 0.6.3، نحو 8 ميغابايت).
+1. نزل **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (الإصدار 0.6.4، نحو 8 ميغابايت).
 2. شغله. تفتح النافذة ويظهر الشعار في منطقة الإشعارات.
 3. اقلب المفتاح إلى **تشغيل**.
 
@@ -59,6 +59,8 @@ irm https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe -
 <a id="new"></a>
 
 ## ✨ جديد في 0.6
+
+**0.6.4:** خيارا الجلسة يشملان الآن Opus 5.6 الذي يبدأ بجهد متوسط: صيغته هي **الثقيلة**.
 
 الإصدار 0.6.0 يعيد رسم مظهر NJ-Whip. أما ما تكتبه الفرقعة فلم يتغير. [آخر إصدار](https://github.com/NJ-Burrito/NJ-Whip/releases/latest).
 
@@ -99,7 +101,7 @@ irm https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe -
 
 | الحزمة | لمن |
 |---|---|
-| **Plain** (الافتراضية) | أي Claude Code. صيغة **خفيفة** لـ Haiku أو Sonnet بجهد منخفض أو متوسط، وصيغة **ثقيلة** لـ Opus أو Fable بجهد عال. أنت تختار، لأن NJ-Whip لا يرى النموذج الذي تستخدمه |
+| **Plain** (الافتراضية) | أي Claude Code. صيغة **خفيفة** لـ Haiku أو Sonnet، أو أي نموذج بجهد منخفض، وصيغة **ثقيلة** لـ Opus أو Fable بجهد متوسط فأعلى. أنت تختار، لأن NJ-Whip لا يرى النموذج الذي تستخدمه |
 | **nj-kit** | لمن يستخدم مهارات [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) |
 | **Surgical** | أقل قدر من الكود، وتغييرات صغيرة حذرة |
 | **Quiet** | النتيجة أولا، بلا سرد ولا تلخيص |

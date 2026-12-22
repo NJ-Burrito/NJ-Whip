@@ -47,7 +47,7 @@ irm https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe -
 
 ## ⬇️ Get it
 
-1. Download **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (version 0.6.3, about 8 MB).
+1. Download **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (version 0.6.4, about 8 MB).
 2. Run it. The window opens and the NJ logo appears in the tray.
 3. Flip the switch to **On**.
 
@@ -58,6 +58,8 @@ irm https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe -
 <a id="new"></a>
 
 ## ✨ New in 0.6
+
+**0.6.4:** the two session choices now cover Opus 5.6, which starts at medium effort: that is **Heavy**.
 
 Version 0.6.0 is a pass over how NJ-Whip looks. What a crack types has not changed. [Latest release](https://github.com/NJ-Burrito/NJ-Whip/releases/latest).
 
@@ -98,7 +100,7 @@ Version 0.6.0 is a pass over how NJ-Whip looks. What a crack types has not chang
 
 | Pack | For |
 |---|---|
-| **Plain** (default) | Any Claude Code. **Light** wording for Haiku or Sonnet at low or medium effort, **Heavy** for Opus or Fable at high effort. You pick: NJ-Whip cannot see your model |
+| **Plain** (default) | Any Claude Code. **Light** wording for Haiku or Sonnet, or any model at low effort, **Heavy** for Opus or Fable at medium effort and above. You pick: NJ-Whip cannot see your model |
 | **nj-kit** | People who use the [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) skills |
 | **Surgical** | Minimum code, small careful changes |
 | **Quiet** | Result first, no narration or recap |

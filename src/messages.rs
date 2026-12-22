@@ -80,8 +80,8 @@ pub enum Profile {
 impl Profile {
     pub fn label(self) -> &'static str {
         match self {
-            Profile::Light => "Light: Haiku or Sonnet, low or medium effort",
-            Profile::Heavy => "Heavy: Opus or Fable, high effort and above",
+            Profile::Light => "Light: Haiku or Sonnet, or any model at low effort",
+            Profile::Heavy => "Heavy: Opus or Fable, medium effort and above",
         }
     }
 }
