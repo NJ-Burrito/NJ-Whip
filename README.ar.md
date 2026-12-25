@@ -235,5 +235,7 @@ cargo test --release
 | **NJ-Flush** | منظف مجاني لذاكرة Windows | [الموقع](https://nj-burrito.github.io/NJ-Flush/) · [الكود](https://github.com/NJ-Burrito/NJ-Flush) |
 | **NJ-Sort** | يبقي أيقونات سطح مكتب Windows حيث وضعتها، حتى بعد إعادة تشغيل مستكشف الملفات | [الموقع](https://nj-burrito.github.io/NJ-Sort/) · [الكود](https://github.com/NJ-Burrito/NJ-Sort) |
 | **NJ-Wallpaper** | خلفية حيّة خفيفة لويندوز: مقطعك أو صورتك خلف الأيقونات، وعليها حيوان موسمي يتظاهر فقط | [الموقع](https://nj-burrito.github.io/NJ-Wallpaper/) · [الكود](https://github.com/NJ-Burrito/NJ-Wallpaper) |
+| **Open Camera** | مؤثرات كاميرا الويب على ويندوز: 253 قبعة ونظارة وغرفة ومظهرًا، عدة منها معًا، للمكالمات والبث والتسجيل | [الموقع](https://nj-burrito.github.io/Open-Camera/) · [الكود](https://github.com/NJ-Burrito/Open-Camera) |
+| **NJ-Font** | أربع عائلات خطوط مجانية للعربية واللاتينية، مبنية من خطوط مفتوحة | [الموقع](https://nj-burrito.github.io/NJ-Font/) · [الكود](https://github.com/NJ-Burrito/NJ-Font) |
 | **Story-Wrap** | أدوات لـ Claude Code تصنع مقاطع قصص عربية متحركة | [الموقع](https://nj-burrito.github.io/story-wrap/) · [الكود](https://github.com/NJ-Burrito/Story-Wrap) |
 | **الموقع الشخصي** | نادر الزغول، مهندس أتمتة ضمان الجودة في عمان، الأردن | [الموقع](https://nj-burrito.github.io/ar/) |

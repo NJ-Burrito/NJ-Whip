@@ -39,6 +39,8 @@
 - [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/): by the same author
 - [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/): by the same author
 - [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/): by the same author, a light live wallpaper for Windows: your video or picture behind the icons, with a seasonal pet that only pretends.
+- [Open Camera](https://nj-burrito.github.io/Open-Camera/): by the same author, webcam effects for Windows: 253 hats, glasses, rooms and looks, several at once, for calls, streams and recordings
+- [NJ-Font](https://nj-burrito.github.io/NJ-Font/): by the same author, four free font families for Arabic and Latin, built from open fonts
 - [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/): by the same author
 - [Business-Wrap](https://nj-burrito.github.io/Business-Wrap/): by the same author
 - [Story-Wrap](https://nj-burrito.github.io/story-wrap/): by the same author
