@@ -492,10 +492,9 @@ impl Window {
     }
 }
 
-/// Thmanyah is the house face: read from the user's fonts folder at runtime (licensed files, never
-/// embedded). Missing files fall back to egui's defaults, and behind those to Windows' own
-/// Segoe UI, which has the Arabic letters egui's faces lack. The window's Arabic is joined and
-/// ordered in `lang.rs`.
+/// NJ Sans and NJ Serif Display are the house faces, part of the exe (SIL OFL). Behind them sit
+/// egui's defaults and Windows' own Segoe UI, for any sign the house faces lack. The window's
+/// Arabic is joined and ordered in `lang.rs`.
 fn load_fonts(ctx: &egui::Context) {
     let mut fonts = egui::FontDefinitions::default();
     let mut defaults = fonts.families[&FontFamily::Proportional].clone();
@@ -504,14 +503,14 @@ fn load_fonts(ctx: &egui::Context) {
         fonts.font_data.insert("system".into(), egui::FontData::from_owned(bytes).into());
         defaults.push("system".into());
     }
-    // A family is its Thmanyah file in front of egui's own faces.
-    let mut family = |key: &str, file: &str| {
-        fonts.font_data.insert(key.into(), egui::FontData::from_owned(glyphs::user_font(file)?).into());
-        Some(std::iter::once(key.to_string()).chain(defaults.iter().cloned()).collect::<Vec<_>>())
+    // A family is its house face in front of egui's own faces.
+    let mut family = |key: &str, face: &'static [u8]| {
+        fonts.font_data.insert(key.into(), egui::FontData::from_static(face).into());
+        std::iter::once(key.to_string()).chain(defaults.iter().cloned()).collect::<Vec<_>>()
     };
-    let regular = family("thmanyah", "thmanyahsans-Regular.otf").unwrap_or_else(|| defaults.clone());
-    let bold = family("thmanyah-bold", "thmanyahsans-Bold.otf").unwrap_or_else(|| defaults.clone());
-    let display = family("thmanyah-display", "thmanyahserifdisplay-Bold.otf").unwrap_or_else(|| bold.clone());
+    let regular = family("nj-sans", include_bytes!("../../assets/fonts/NJSans-Regular.ttf"));
+    let bold = family("nj-sans-bold", include_bytes!("../../assets/fonts/NJSans-Bold.ttf"));
+    let display = family("nj-display", include_bytes!("../../assets/fonts/NJSerifDisplay-Bold.ttf"));
     // The window asks for "bold" and "display" by name, so both exist on every machine.
     fonts.families.insert(FontFamily::Proportional, regular);
     fonts.families.insert(FontFamily::Name("bold".into()), bold);

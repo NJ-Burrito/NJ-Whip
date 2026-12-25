@@ -10,11 +10,10 @@
 <link rel="icon" type="image/png" href="https://nj-burrito.github.io/NJ-Whip/assets/logo.png">
 <style>
 /* Same faces and tokens as assets/site.css (Polar Night, Glacier). Fonts are the portfolio's own /fonts/, as the site declares them. */
-@font-face{font-family:"Thmanyah Serif Display";font-weight:700;font-style:normal;font-display:swap;src:url("https://nj-burrito.github.io/fonts/thmanyahserifdisplay-Bold.woff2") format("woff2")}
-@font-face{font-family:"Thmanyah Sans";font-weight:500;font-style:normal;font-display:swap;src:url("https://nj-burrito.github.io/fonts/thmanyahsans-Medium.woff2") format("woff2")}
-@font-face{font-family:"Thmanyah Sans";font-weight:900;font-style:normal;font-display:swap;src:url("https://nj-burrito.github.io/fonts/thmanyahsans-Black.woff2") format("woff2")}
+@font-face{font-family:"NJ Serif Display";font-weight:400 700;font-style:normal;font-display:swap;src:url("https://nj-burrito.github.io/fonts/nj-serif-display.woff2") format("woff2")}
+@font-face{font-family:"NJ Sans";font-weight:200 900;font-style:normal;font-display:swap;src:url("https://nj-burrito.github.io/fonts/nj-sans.woff2") format("woff2")}
 :root { color-scheme:dark light; --bg:#0A1024; --panel:#121B38; --ink:#F2F7FF; --muted:#A9B8D6; --accent:#8FDCFF; --line:#24305A; --btn:#8FDCFF; --btn-ink:#0A1024;
-  --display:"Thmanyah Serif Display",ui-serif,serif; --sans:"Thmanyah Sans",system-ui,sans-serif; --ease:cubic-bezier(.22,1,.36,1); }
+  --display:"NJ Serif Display",ui-serif,serif; --sans:"NJ Sans",system-ui,sans-serif; --ease:cubic-bezier(.22,1,.36,1); }
 @media (prefers-color-scheme: light) { :root { --bg:#EEF6FB; --panel:#fff; --ink:#0B2540; --muted:#33485E; --accent:#1E7FD8; --line:#D3E3EF; --btn:#0B2540; --btn-ink:#fff; } }
 *,*::before,*::after { box-sizing:border-box; }
 body { margin:0; min-height:100dvh; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); font:500 1.125rem/1.65 var(--sans); overflow-x:clip; -webkit-font-smoothing:antialiased; }
@@ -30,8 +29,8 @@ main { flex:1; display:flex; flex-direction:column; justify-content:center; padd
 /* the address, split along a crack. Both halves are the same text, clipped by one jagged line. */
 .cut { position:relative; width:max-content; max-width:100%; margin-block:2.2rem 1.6rem; font:700 clamp(1.6rem,6.2vw,4.4rem)/1.12 var(--display); font-style:italic; }
 .cut .t { direction:ltr; unicode-bidi:isolate; overflow-wrap:anywhere; letter-spacing:-.01em; }
-.cut .a { clip-path:polygon(0 0,calc(50% + 0.1em) 0%,calc(50% - 0.14em) 14%,calc(50% + 0.15em) 30%,calc(50% - 0.15em) 47%,calc(50% + 0.14em) 63%,calc(50% - 0.12em) 80%,calc(50% + 0.1em) 100%,0 100%); transform:translate(-.17em,-.05em) rotate(-1.6deg); transform-origin:100% 100%; }
-.cut .b { position:absolute; inset:0; clip-path:polygon(calc(50% + 0.1em) 0%,calc(50% - 0.14em) 14%,calc(50% + 0.15em) 30%,calc(50% - 0.15em) 47%,calc(50% + 0.14em) 63%,calc(50% - 0.12em) 80%,calc(50% + 0.1em) 100%,100% 100%,100% 0); transform:translate(.17em,.1em) rotate(2deg); transform-origin:0 0; color:var(--muted); }
+.cut .a { clip-path:polygon(-.3em 0,calc(50% + 0.1em) 0%,calc(50% - 0.14em) 14%,calc(50% + 0.15em) 30%,calc(50% - 0.15em) 47%,calc(50% + 0.14em) 63%,calc(50% - 0.12em) 80%,calc(50% + 0.1em) 100%,-.3em 100%); transform:translate(-.17em,-.05em) rotate(-1.6deg); transform-origin:100% 100%; }
+.cut .b { position:absolute; inset:0; clip-path:polygon(calc(50% + 0.1em) 0%,calc(50% - 0.14em) 14%,calc(50% + 0.15em) 30%,calc(50% - 0.15em) 47%,calc(50% + 0.14em) 63%,calc(50% - 0.12em) 80%,calc(50% + 0.1em) 100%,calc(100% + .3em) 100%,calc(100% + .3em) 0); transform:translate(.17em,.1em) rotate(2deg); transform-origin:0 0; color:var(--muted); }
 .cut svg { position:absolute; top:-.1em; left:calc(50% - 1.5em); height:calc(100% + .2em); width:3em; overflow:visible; pointer-events:none; }
 .cut path { fill:none; stroke:var(--accent); stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
 .cut .main { stroke-width:3; filter:drop-shadow(0 0 5px var(--accent)); } .cut .hair { stroke-width:1; opacity:.7; }

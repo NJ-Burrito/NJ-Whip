@@ -4,7 +4,7 @@
     uv run --with pillow python assets/brand/make_brand.py --sheet target/brand-sheet.png
 
 One geometry (512 x 512 design space) feeds two writers: SVG text and a supersampled Pillow raster, so the
-masters and the PNG/ICO files cannot drift apart. The wordmark outlines (Thmanyah Serif Display Bold) come from
+masters and the PNG/ICO files cannot drift apart. The wordmark outlines (NJ Serif Display Bold) come from
 wordmark.json (see extract_wordmark.py), so no font is needed at build time.
 
 The mark: a white N, and a J whose stem is a whip handle and whose hook is the lash, ending in a crack spark.

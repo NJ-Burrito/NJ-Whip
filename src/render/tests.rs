@@ -254,7 +254,7 @@ fn a_whip_on_one_edge_repaints_only_that_edge() {
 fn look_frames() {
     let out = std::path::Path::new("target/look-out");
     std::fs::create_dir_all(out).unwrap();
-    let glyphs = crate::glyphs::Glyphs::load().expect("the Thmanyah face is installed");
+    let glyphs = crate::glyphs::Glyphs::load().expect("the embedded face");
     let work = Rect::from_xywh(0.0, 0.0, 1280.0, 680.0).unwrap();
     for id in [WhipId::Classic, WhipId::Neon, WhipId::Elephant, WhipId::Zen, WhipId::Storm, WhipId::Chef, WhipId::Ninja, WhipId::Penguin] {
         let w = def(id);
@@ -294,7 +294,7 @@ const GOLDEN: &str = "target/engine-golden/frames.txt";
 /// combo label (×2, then the white ×5), then the whip hidden while the effects play out.
 fn scripted_run(mut each: impl FnMut(&WhipDef, usize, &Pixmap)) {
     use crate::whips::Screen;
-    let glyphs = crate::glyphs::Glyphs::load().expect("the Thmanyah face is installed");
+    let glyphs = crate::glyphs::Glyphs::load().expect("the embedded face");
     let work = Rect::from_xywh(0.0, 0.0, 1280.0, 672.0).unwrap();
     let bounds = (0.0, 0.0, 1280.0, 720.0);
     let screens = [Screen::Glow, Screen::Flicker, Screen::Wobble, Screen::Jolt, Screen::Rise, Screen::Fall, Screen::Sides];
@@ -360,7 +360,7 @@ fn golden_frames() -> String {
 #[test]
 #[ignore]
 fn gallery() {
-    let glyphs = crate::glyphs::Glyphs::load().expect("the Thmanyah face is installed");
+    let glyphs = crate::glyphs::Glyphs::load().expect("the embedded face");
     let (cw, ch, cols) = (400.0, 270.0, 5);
     let mut page = Pixmap::new(cw as u32 * cols as u32, ch as u32 * 3).unwrap();
     page.fill(col(0x0A1024, 1.0));

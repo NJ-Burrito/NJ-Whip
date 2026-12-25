@@ -211,7 +211,7 @@ cargo test --release
 </div>
 
 - 📦 **الملف التنفيذي:** `target\release\nj-whip.exe`.
-- 🔤 **الخطوط:** تستخدم النافذة خطوط ثمانية حين تكون مثبتة، والخط الافتراضي في غير ذلك. لا يأتي أي خط مع هذا المستودع ولا مع الملف التنفيذي.
+- 🔤 **الخطوط:** خط [NJ-Font](https://nj-burrito.github.io/NJ-Font/) مدمج داخل الملف التنفيذي (<bdi dir="ltr">NJ Sans</bdi> و<bdi dir="ltr">NJ Serif Display</bdi>)، برخصة <bdi dir="ltr">SIL Open Font License</bdi>: الملف `assets/fonts/OFL-NJ-Font.txt`.
 - 🧱 **توزيع الوحدات:** `src/app` (المحرك)، و`src/whipdraw` (الجلد والمقبض وملف لكل طرف)، و`src/effects` (ملف لكل مؤثر)، و`src/render` (الطبقات والتوهج ومؤشر الحرارة)، و`src/ui` (النافذة).
 - 🖼️ **صور دون تشغيل الطبقة الظاهرة:** يكتب التطبيق الحي في نوافذ أخرى، فلا تشغله لترى سوطا. ويكتب مصور الإطارات خارج الشاشة، الموصوف في [`design/renderer.md`](design/renderer.md)، إطارات PNG وورقة معاينة لأي سوط أو مؤثر.
 - 🌐 **الأسواط الحية في الموقع:** الأمر `python web/build.py` يبني المحرك نفسه إلى WebAssembly (`docs/assets/nj-whip.wasm`) وينسخ كل صوت يذكره `src/clips.rs`.
@@ -227,7 +227,7 @@ cargo test --release
 | الأداة | ما تفعله | الروابط |
 |---|---|---|
 | **QA-Wrap** | إضافة للمتصفح: تسجل جلسة الاختبار وتكتب تقرير الخلل | [الموقع](https://nj-burrito.github.io/QA-Wrap/) · [الكود](https://github.com/NJ-Burrito/QA-Wrap) |
-| **NJ-Kit** | طريقة عمل لـ Claude Code: مهارات ينتهي كل منها بسكربت يقول PASS أو FAIL | [الموقع](https://nj-burrito.github.io/NJ-Kit/) · [الكود](https://github.com/NJ-Burrito/NJ-Kit) |
+| **NJ-Kit** | منهج عمل في 63 مهارة | [الموقع](https://nj-burrito.github.io/NJ-Kit/) · [الكود](https://github.com/NJ-Burrito/NJ-Kit) |
 | **Profile-Wrap** | يخطط منشورات LinkedIn ويكتبها ويفحصها | [الموقع](https://nj-burrito.github.io/Profile-Wrap/) · [الكود](https://github.com/NJ-Burrito/Profile-Wrap) |
 | **Business-Wrap** | وثائق متطلبات بالعربية والإنجليزية مبنية على الأدلة، تصدر إلى PDF وDOCX | [الموقع](https://nj-burrito.github.io/Business-Wrap/) · [الكود](https://github.com/NJ-Burrito/Business-Wrap) |
 
@@ -235,7 +235,7 @@ cargo test --release
 | **NJ-Flush** | منظف مجاني لذاكرة Windows | [الموقع](https://nj-burrito.github.io/NJ-Flush/) · [الكود](https://github.com/NJ-Burrito/NJ-Flush) |
 | **NJ-Sort** | يبقي أيقونات سطح مكتب Windows حيث وضعتها، حتى بعد إعادة تشغيل مستكشف الملفات | [الموقع](https://nj-burrito.github.io/NJ-Sort/) · [الكود](https://github.com/NJ-Burrito/NJ-Sort) |
 | **NJ-Wallpaper** | خلفية حيّة خفيفة لويندوز: مقطعك أو صورتك خلف الأيقونات، وعليها حيوان موسمي يتظاهر فقط | [الموقع](https://nj-burrito.github.io/NJ-Wallpaper/) · [الكود](https://github.com/NJ-Burrito/NJ-Wallpaper) |
-| **Open Camera** | مؤثرات كاميرا الويب على ويندوز: 253 قبعة ونظارة وغرفة ومظهرًا، عدة منها معًا، للمكالمات والبث والتسجيل | [الموقع](https://nj-burrito.github.io/Open-Camera/) · [الكود](https://github.com/NJ-Burrito/Open-Camera) |
+| **NJ-Camera** | مؤثرات كاميرا الويب على ويندوز: 253 قبعة ونظارة وغرفة ومظهرًا، عدة منها معًا، للمكالمات والبث والتسجيل | [الموقع](https://nj-burrito.github.io/NJ-Camera/) · [الكود](https://github.com/NJ-Burrito/NJ-Camera) |
 | **NJ-Font** | أربع عائلات خطوط مجانية للعربية واللاتينية، مبنية من خطوط مفتوحة | [الموقع](https://nj-burrito.github.io/NJ-Font/) · [الكود](https://github.com/NJ-Burrito/NJ-Font) |
-| **Story-Wrap** | أدوات لـ Claude Code تصنع مقاطع قصص عربية متحركة | [الموقع](https://nj-burrito.github.io/story-wrap/) · [الكود](https://github.com/NJ-Burrito/Story-Wrap) |
+| **Story-Wrap** | مقاطع قصص عربية متحركة | [الموقع](https://nj-burrito.github.io/story-wrap/) · [الكود](https://github.com/NJ-Burrito/Story-Wrap) |
 | **الموقع الشخصي** | نادر الزغول، مهندس أتمتة ضمان الجودة في عمان، الأردن | [الموقع](https://nj-burrito.github.io/ar/) |

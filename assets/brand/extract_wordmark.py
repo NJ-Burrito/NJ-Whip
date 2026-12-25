@@ -1,6 +1,6 @@
-"""One-off: flatten the glyph outlines of 'NJ-Whip' (Thmanyah Serif Display Bold) into wordmark.json.
+"""One-off: flatten the glyph outlines of 'NJ-Whip' (NJ Serif Display Bold) into wordmark.json.
 
-    uv run --with fonttools python assets/brand/extract_wordmark.py <path-to-thmanyahserifdisplay-Bold.otf>
+    uv run --with fonttools python assets/brand/extract_wordmark.py assets/fonts/NJSerifDisplay-Bold.ttf
 
 The JSON holds closed polylines (em-units / unitsPerEm, y down), so make_brand.py needs only Pillow.
 """

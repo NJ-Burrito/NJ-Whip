@@ -206,7 +206,7 @@ cargo test --release
 ```
 
 - 📦 **The exe:** `target\release\nj-whip.exe`.
-- 🔤 **Fonts:** the window uses the Thmanyah typefaces when they are installed, and the default font otherwise. No font ships in this repository or in the exe.
+- 🔤 **Fonts:** [NJ-Font](https://nj-burrito.github.io/NJ-Font/) (NJ Sans, NJ Serif Display) is built into the exe, under the SIL Open Font License: `assets/fonts/OFL-NJ-Font.txt`.
 - 🧱 **Module layout:** `src/app` (the engine), `src/whipdraw` (lash, handle and one file per tip), `src/effects` (one file per crack effect), `src/render` (layers, glow, heat meter) and `src/ui` (the window).
 - 🖼️ **Pictures without the overlay:** the live app types into other windows, so never run it to look at a whip. The off-screen frame renderer in [`design/renderer.md`](design/renderer.md) writes PNG frames and a contact sheet for any whip or effect.
 - 🌐 **The website's live whips:** `python web/build.py` builds the same engine to WebAssembly (`docs/assets/nj-whip.wasm`) and copies every sound `src/clips.rs` names.
@@ -222,13 +222,13 @@ cargo test --release
 | Tool | What it does | Links |
 |---|---|---|
 | **QA-Wrap** | Browser extension: records a test session and writes the bug report | [Site](https://nj-burrito.github.io/QA-Wrap/) · [Code](https://github.com/NJ-Burrito/QA-Wrap) |
-| **NJ-Kit** | A working method for Claude Code: skills that each end in a script saying PASS or FAIL | [Site](https://nj-burrito.github.io/NJ-Kit/) · [Code](https://github.com/NJ-Burrito/NJ-Kit) |
+| **NJ-Kit** | A working method in 63 skills | [Site](https://nj-burrito.github.io/NJ-Kit/) · [Code](https://github.com/NJ-Burrito/NJ-Kit) |
 | **Profile-Wrap** | Plans, writes and checks LinkedIn posts | [Site](https://nj-burrito.github.io/Profile-Wrap/) · [Code](https://github.com/NJ-Burrito/Profile-Wrap) |
 | **Business-Wrap** | Arabic and English requirements documents from evidence, exported to PDF and DOCX | [Site](https://nj-burrito.github.io/Business-Wrap/) · [Code](https://github.com/NJ-Burrito/Business-Wrap) |
 | **NJ-Flush** | A free Windows RAM cleaner | [Site](https://nj-burrito.github.io/NJ-Flush/) · [Code](https://github.com/NJ-Burrito/NJ-Flush) |
 | **NJ-Sort** | Keeps your Windows desktop icons where you put them, even after File Explorer restarts | [Site](https://nj-burrito.github.io/NJ-Sort/) · [Code](https://github.com/NJ-Burrito/NJ-Sort) |
 | **NJ-Wallpaper** | A light live wallpaper for Windows: your video or picture behind the icons, with a seasonal pet that only pretends | [Site](https://nj-burrito.github.io/NJ-Wallpaper/) · [Code](https://github.com/NJ-Burrito/NJ-Wallpaper) |
-| **Open Camera** | Webcam effects for Windows: 253 hats, glasses, rooms and looks, several at once, for calls, streams and recordings | [Site](https://nj-burrito.github.io/Open-Camera/) · [Code](https://github.com/NJ-Burrito/Open-Camera) |
+| **NJ-Camera** | Webcam effects for Windows: 253 hats, glasses, rooms and looks, several at once, for calls, streams and recordings | [Site](https://nj-burrito.github.io/NJ-Camera/) · [Code](https://github.com/NJ-Burrito/NJ-Camera) |
 | **NJ-Font** | Four free font families for Arabic and Latin, built from open fonts | [Site](https://nj-burrito.github.io/NJ-Font/) · [Code](https://github.com/NJ-Burrito/NJ-Font) |
-| **Story-Wrap** | A Claude Code toolkit for Arabic animated story reels | [Site](https://nj-burrito.github.io/story-wrap/) · [Code](https://github.com/NJ-Burrito/Story-Wrap) |
+| **Story-Wrap** | Arabic animated story reels | [Site](https://nj-burrito.github.io/story-wrap/) · [Code](https://github.com/NJ-Burrito/Story-Wrap) |
 | **Portfolio** | Nader Alzghoul, QA Automation Engineer in Amman, Jordan | [Site](https://nj-burrito.github.io/) |

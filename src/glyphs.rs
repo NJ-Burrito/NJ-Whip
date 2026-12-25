@@ -1,6 +1,5 @@
-//! Text for the combo label: Thmanyah outlines turned into tiny-skia paths.
-//! The font is read from the user's fonts folder (licensed files, never embedded); without it
-//! there is simply no label.
+//! Text for the combo label: NJ Serif Display outlines turned into tiny-skia paths.
+//! The face is part of the exe (SIL OFL, `assets/fonts/OFL-NJ-Font.txt`).
 
 use skrifa::outline::{DrawSettings, OutlinePen};
 use skrifa::prelude::*;
@@ -10,11 +9,8 @@ use tiny_skia::{Path, PathBuilder, Transform};
 /// Glyphs are stored at this size (px per em); callers scale.
 pub const EM: f32 = 100.0;
 
-/// A font file from the per-user fonts folder, where Thmanyah is installed.
-pub fn user_font(file: &str) -> Option<Vec<u8>> {
-    let dir = std::path::PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join(r"Microsoft\Windows\Fonts");
-    std::fs::read(dir.join(file)).ok()
-}
+/// The combo label's face.
+const FACE: &[u8] = include_bytes!("../assets/fonts/NJSerifDisplay-Bold.ttf");
 
 struct Pen(PathBuilder);
 
@@ -43,7 +39,7 @@ pub struct Glyphs {
 
 impl Glyphs {
     pub fn load() -> Option<Glyphs> {
-        ["thmanyahserifdisplay-Black.otf", "thmanyahsans-Black.otf", "thmanyahsans-Bold.otf"].iter().find_map(|f| Glyphs::from_bytes(&user_font(f)?))
+        Glyphs::from_bytes(FACE)
     }
 
     pub fn from_bytes(bytes: &[u8]) -> Option<Glyphs> {
@@ -67,16 +63,11 @@ impl Glyphs {
         let mut pb = PathBuilder::new();
         let mut x = 0.0;
         for ch in text.chars() {
-            let ch = if ch == '×' && !self.map.contains_key(&'×') { 'X' } else { ch };
             let Some((path, adv)) = self.map.get(&ch) else { continue };
-            // The multiplication sign is small in this face: draw it 1.4x (about the baseline)
-            // with a little air each side so it is not swallowed by the digit.
-            let (k, pad) = if ch == '×' { (1.4, EM * 0.08) } else { (1.0, 0.0) };
-            x += pad;
-            if let Some(p) = path.clone().and_then(|p| p.transform(Transform::from_row(k, 0.0, 0.0, k, x, 0.0))) {
+            if let Some(p) = path.clone().and_then(|p| p.transform(Transform::from_translate(x, 0.0))) {
                 pb.push_path(&p);
             }
-            x += adv * k + pad;
+            x += adv;
         }
         Some((pb.finish()?, x))
     }
@@ -86,10 +77,9 @@ impl Glyphs {
 mod tests {
     use super::*;
 
-    /// Runs on the real installed font; a machine without Thmanyah has no label (and no test).
     #[test]
     fn combo_text_becomes_a_path() {
-        let Some(g) = Glyphs::load() else { return };
+        let g = Glyphs::load().expect("the embedded face");
         let (path, width) = g.line("CRACK ×3").expect("label path");
         assert!(width > EM * 2.0 && path.bounds().height() > EM * 0.4, "width {width}");
         assert!(path.bounds().bottom() < EM * 0.3, "sits on the baseline, y down");

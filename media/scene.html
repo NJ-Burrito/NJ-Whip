@@ -1,17 +1,16 @@
 <!doctype html>
 <!-- NJ-Whip media scenes. Driven by media/make_media.py in headless Chromium; never opened by a visitor.
      The whips, effects, heat meter and glow are the site's own engine (docs/assets/nj-whip.wasm).
-     Type: Thmanyah only, taken from the installed fonts by name (no font file lives in this repo). -->
+     Type: NJ-Font, from assets/fonts (SIL OFL). -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>NJ-Whip media scene</title>
 <style>
-@font-face{font-family:"TMD";font-weight:700;src:local("Thmanyah Serif Display Bold"),local("thmanyahserifdisplay-Bold"),local("Thmanyah Serif Display")}
-@font-face{font-family:"TMS";font-weight:500;src:local("Thmanyah Sans Medium"),local("thmanyahsans-Medium"),local("Thmanyah Sans")}
-@font-face{font-family:"TMS";font-weight:900;src:local("Thmanyah Sans Black"),local("thmanyahsans-Black"),local("Thmanyah Sans")}
+@font-face{font-family:"TMD";font-weight:700;src:url("../assets/fonts/NJSerifDisplay-Bold.ttf")}
+@font-face{font-family:"TMS";font-weight:200 900;src:url("../assets/fonts/NJSans[wght].woff2") format("woff2")}
 :root{--bg:#0A1024;--panel:#121B38;--sel:#1A2750;--ink:#F2F7FF;--muted:#A9B8D6;--accent:#8FDCFF;--line:#24305A;--hue:#8FDCFF;
-  --display:"TMD","Thmanyah Serif Display",serif;--sans:"TMS","Thmanyah Sans",sans-serif}
+  --display:"TMD",serif;--sans:"TMS",sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg)}
 body{font-family:var(--sans);font-weight:500;color:var(--ink);overflow:hidden;position:relative;-webkit-font-smoothing:antialiased}

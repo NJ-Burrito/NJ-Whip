@@ -346,12 +346,11 @@ mod tests {
         assert!(one.ends_with(rows[0]), "{one:?} / {rows:?}");
     }
 
-    /// Every Arabic letter the window draws is in Thmanyah (checked where the face is installed).
+    /// Every Arabic letter the window draws is in NJ Sans.
     #[test]
-    fn thmanyah_has_every_arabic_letter_the_window_draws() {
+    fn nj_sans_has_every_arabic_letter_the_window_draws() {
         use skrifa::MetadataProvider;
-        let Some(bytes) = crate::glyphs::user_font("thmanyahsans-Regular.otf") else { return };
-        let font = skrifa::FontRef::new(&bytes).unwrap();
+        let font = skrifa::FontRef::new(include_bytes!("../assets/fonts/NJSans-Regular.ttf")).unwrap();
         let map = font.charmap();
         for (en, ar) in AR {
             for c in ar.chars().filter(|&c| is_arabic(c)) {

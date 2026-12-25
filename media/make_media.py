@@ -8,7 +8,7 @@ Never starts nj-whip.exe (a live overlay that types into other windows). What it
   * the website's own WebAssembly engine (docs/assets/nj-whip.wasm) in headless Chromium, over a local
     http server it starts and stops, through media/scene.html (hero, og, banner, heat, room)
   * ffmpeg for the mp4 and gif files; Pillow for the contact sheet
-Type is Thmanyah, taken from the installed fonts by name; no font file is copied into the repo.
+Type is NJ-Font, loaded by media/scene.html from assets/fonts.
 Work files go to target/media (or NJ_WHIP_MEDIA_WORK); the finished files go to docs/assets and media/banner.png.
 """
 import argparse, http.server, os, shutil, socketserver, subprocess, sys, threading
