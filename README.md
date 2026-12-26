@@ -40,14 +40,14 @@ irm https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe -
 - 🎯 **What:** a whip on your mouse. A crack types one short instruction to Claude Code.
 - 🧭 **Why:** to steer Claude without stopping to write: faster, harder, careful, happier or focus.
 - 🎉 **Fun too:** 15 whips, each with its own sound, effect and landing mark.
-- 💸 **Cost:** free, MIT, one exe of about 8 MB. No installer, no account.
+- 💸 **Cost:** free, MIT, one exe of about 10 MB. No installer, no account.
 - 🔄 **Updates:** About tab, **Check for updates**. It asks GitHub only when you press it.
 
 <a id="get"></a>
 
 ## ⬇️ Get it
 
-1. Download **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (version 0.6.4, about 8 MB).
+1. Download **[`NJ-Whip.exe`](https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe)** (version 0.6.5, about 10 MB).
 2. Run it. The window opens and the NJ logo appears in the tray.
 3. Flip the switch to **On**.
 
@@ -58,6 +58,8 @@ irm https://github.com/NJ-Burrito/NJ-Whip/releases/latest/download/NJ-Whip.exe -
 <a id="new"></a>
 
 ## ✨ New in 0.6
+
+**0.6.5:** the window and the combo label use [NJ-Font](https://nj-burrito.github.io/NJ-Font/), built into the exe.
 
 **0.6.4:** the two session choices now cover Opus 5.6, which starts at medium effort: that is **Heavy**.
 

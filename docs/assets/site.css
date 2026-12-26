@@ -1,13 +1,13 @@
 /* NJ-Whip site. One stylesheet for the English page and its Arabic twin.
    Brand: Polar Night (dark, default) and Glacier (light), taken from the app.
-   Type: NJ-Font only, loaded from the same origin (the portfolio's /fonts/). No font file lives in this repo.
+   Type: NJ-Font only, served from assets/fonts/ (SIL OFL, licence beside them).
    Screens (the hero picture, the room, the gallery, the heat stage, the typed lines) stay Polar Night in
    both themes: they are pictures of the app.
    Motion: state changes are transitions of 120 to 240 ms on named properties; the only longer piece is the
    combo label, which lasts as long as it does in the app. Everything stops under prefers-reduced-motion. */
 
-@font-face{font-family:"NJ Serif Display";font-weight:400 700;font-style:normal;font-display:swap;src:url("/fonts/nj-serif-display.woff2") format("woff2")}
-@font-face{font-family:"NJ Sans";font-weight:200 900;font-style:normal;font-display:swap;src:url("/fonts/nj-sans.woff2") format("woff2")}
+@font-face{font-family:"NJ Serif Display";font-weight:400 700;font-style:normal;font-display:swap;src:url("fonts/nj-serif-display.woff2") format("woff2")}
+@font-face{font-family:"NJ Sans";font-weight:200 900;font-style:normal;font-display:swap;src:url("fonts/nj-sans.woff2") format("woff2")}
 
 :root{
   color-scheme:dark light;
