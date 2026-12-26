@@ -229,7 +229,7 @@ cargo test --release
 | الأداة | ما تفعله | الروابط |
 |---|---|---|
 | **QA-Wrap** | إضافة للمتصفح: تسجل جلسة الاختبار وتكتب تقرير الخلل | [الموقع](https://nj-burrito.github.io/QA-Wrap/) · [الكود](https://github.com/NJ-Burrito/QA-Wrap) |
-| **NJ-Kit** | منهج عمل في 63 مهارة | [الموقع](https://nj-burrito.github.io/NJ-Kit/) · [الكود](https://github.com/NJ-Burrito/NJ-Kit) |
+| **NJ-Kit** | منهج عمل في 64 مهارة | [الموقع](https://nj-burrito.github.io/NJ-Kit/) · [الكود](https://github.com/NJ-Burrito/NJ-Kit) |
 | **Profile-Wrap** | يخطط منشورات LinkedIn ويكتبها ويفحصها | [الموقع](https://nj-burrito.github.io/Profile-Wrap/) · [الكود](https://github.com/NJ-Burrito/Profile-Wrap) |
 | **Business-Wrap** | وثائق متطلبات بالعربية والإنجليزية مبنية على الأدلة، تصدر إلى PDF وDOCX | [الموقع](https://nj-burrito.github.io/Business-Wrap/) · [الكود](https://github.com/NJ-Burrito/Business-Wrap) |
 

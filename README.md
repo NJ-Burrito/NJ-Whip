@@ -224,7 +224,7 @@ cargo test --release
 | Tool | What it does | Links |
 |---|---|---|
 | **QA-Wrap** | Browser extension: records a test session and writes the bug report | [Site](https://nj-burrito.github.io/QA-Wrap/) · [Code](https://github.com/NJ-Burrito/QA-Wrap) |
-| **NJ-Kit** | A working method in 63 skills | [Site](https://nj-burrito.github.io/NJ-Kit/) · [Code](https://github.com/NJ-Burrito/NJ-Kit) |
+| **NJ-Kit** | A working method in 64 skills | [Site](https://nj-burrito.github.io/NJ-Kit/) · [Code](https://github.com/NJ-Burrito/NJ-Kit) |
 | **Profile-Wrap** | Plans, writes and checks LinkedIn posts | [Site](https://nj-burrito.github.io/Profile-Wrap/) · [Code](https://github.com/NJ-Burrito/Profile-Wrap) |
 | **Business-Wrap** | Arabic and English requirements documents from evidence, exported to PDF and DOCX | [Site](https://nj-burrito.github.io/Business-Wrap/) · [Code](https://github.com/NJ-Burrito/Business-Wrap) |
 | **NJ-Flush** | A free Windows RAM cleaner | [Site](https://nj-burrito.github.io/NJ-Flush/) · [Code](https://github.com/NJ-Burrito/NJ-Flush) |
